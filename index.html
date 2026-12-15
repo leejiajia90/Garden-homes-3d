@@ -86,6 +86,14 @@ function furniture(parent,kind,x,z,w,d,baseY=0){
  if(kind==='wardrobe'){box(g,x,y,z,w,2.1,d,mats.wood);}
  if(kind==='toilet'){box(g,x,y,z,w,.35,d,mats.white);let cyl=new THREE.Mesh(new THREE.CylinderGeometry(.24,.24,.28,24),mats.white);cyl.position.set(x+w/2,y+.25,z+d/2);g.add(cyl);}
  if(kind==='island'){box(g,x,y,z,w,.95,d,mats.white);box(g,x,y+.95,z,w,.05,d,mats.dark);}
+ if(kind==='rug'){box(g,x,y,z,w,.035,d,mats.fabric);}
+ if(kind==='chair'){box(g,x,y,z,w,.12,d,mats.wood);box(g,x,y+.12,z+d-.09,w,.62,.09,mats.fabric);for(let dx of [.06,w-.14])for(let dz of [.06,d-.14])box(g,x+dx,y-.38,z+dz,.07,.38,.07,mats.wood);}
+ if(kind==='tv'){box(g,x,y,z,w,.48,d,mats.wood);box(g,x+.12,y+.5,z-.025,w-.24,.82,.06,mats.dark);}
+ if(kind==='plant'){let pot=new THREE.Mesh(new THREE.CylinderGeometry(.16,.12,.28,16),mats.wood);pot.position.set(x+w/2,y+.14,z+d/2);g.add(pot);let leaves=new THREE.Mesh(new THREE.SphereGeometry(.38,12,10),new THREE.MeshStandardMaterial({color:0x66856a,roughness:1}));leaves.position.set(x+w/2,y+.62,z+d/2);leaves.scale.set(.8,1.3,.8);g.add(leaves);}
+ if(kind==='fridge'){box(g,x,y,z,w,2.0,d,mats.white);box(g,x+w*.72,y+.2,z-.015,.035,1.45,.04,mats.dark);}
+ if(kind==='desk'){box(g,x,y+.72,z,w,.09,d,mats.wood);for(let dx of [.08,w-.16])box(g,x+dx,y,z+.08,.08,.72,.08,mats.wood);box(g,x,y+.81,z,.08,.55,.08,mats.wood);}
+ if(kind==='nightstand'){box(g,x,y,z,w,.52,d,mats.wood);box(g,x+w*.45,y+.52,z+d*.45,.06,.18,.06,mats.dark);}
+ if(kind==='cabinet'){box(g,x,y,z,w,.85,d,mats.white);box(g,x,y+.85,z,w,.06,d,mats.wood);}
  return g;
 }
 function addRoom(floor,id,name,x,z,w,d,type='room',baseY=0){
@@ -130,6 +138,33 @@ function buildFirst(){
  addRoom(f,'upper-terrace','OPEN TERRACE',.15,11.0,8.7,3.7,'outdoor',y);
 }
 buildGround();buildFirst();
+// Additional interior fit-out: rugs, dining chairs, TV console, bedside tables,
+// study desks, kitchen appliances, greenery and storage. Room footprints stay unchanged.
+const G=floorGroups.ground, F=floorGroups.first;
+furniture(G,'rug',3.12,6.02,2.75,1.85,0);
+furniture(G,'tv',5.35,5.72,1.05,.28,0);
+furniture(G,'chair',3.25,3.28,.48,.48,0);
+furniture(G,'chair',5.15,3.28,.48,.48,0);
+furniture(G,'chair',3.25,4.55,.48,.48,0);
+furniture(G,'chair',5.15,4.55,.48,.48,0);
+furniture(G,'fridge',8.18,.38,.52,.58,0);
+furniture(G,'cabinet',6.18,1.02,2.35,.38,0);
+furniture(G,'plant',.35,8.12,.5,.5,0);
+furniture(G,'plant',8.05,8.1,.5,.5,0);
+furniture(G,'nightstand',.35,.58,.42,.42,0);
+furniture(G,'nightstand',1.95,.58,.42,.42,0);
+furniture(G,'desk',.35,2.65,1.35,.48,0);
+furniture(F,'rug',.52,7.02,2.95,2.75,3.25);
+furniture(F,'nightstand',.48,7.35,.42,.42,3.25);
+furniture(F,'nightstand',2.82,7.35,.42,.42,3.25);
+furniture(F,'desk',.55,10.0,1.35,.48,3.25);
+furniture(F,'desk',6.65,2.75,1.35,.48,3.25);
+furniture(F,'nightstand',4.55,.62,.42,.42,3.25);
+furniture(F,'nightstand',6.95,.62,.42,.42,3.25);
+furniture(F,'rug',4.52,4.42,2.55,1.55,3.25);
+furniture(F,'tv',6.85,4.25,.35,1.25,3.25);
+furniture(F,'plant',7.75,6.95,.5,.5,3.25);
+furniture(F,'plant',8.05,10.65,.5,.5,3.25);
 function setFloor(mode){
  floorGroups.ground.visible=mode==='ground'||mode==='both';
  floorGroups.first.visible=mode==='first'||mode==='both';
